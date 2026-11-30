@@ -577,3 +577,17 @@ a.rate-cyan,
 .miss-badge.unsure { color: #92400e; background: #fef3c7; }
 .hidden-ans { visibility: hidden; }
 .hidden-ans.revealed { visibility: visible; }
+
+/* Grammar notes */
+.grammar h4 { margin: 1.1rem 0 0.5rem; font-size: 0.95rem; color: var(--muted); }
+.ex-list, .q-list { margin: 0; padding: 0; }
+.ex-list { list-style: none; display: grid; gap: 0.6rem; }
+.ex-list li, .ans-zh { display: grid; gap: 0.1rem; }
+.zh { font-size: 1.15rem; font-weight: 700; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.grammar .py { color: var(--accent); font-size: 0.9rem; }
+.grammar .ja { color: var(--muted); font-size: 0.9rem; }
+.q-list { list-style: none; display: grid; gap: 0.8rem; }
+.q-ja { margin: 0 0 0.3rem; font-weight: 600; }
+.grammar details { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.5rem 0.9rem; }
+.grammar summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 0.9rem; }
+.ans-zh { margin: 0.5rem 0 0.2rem; }
