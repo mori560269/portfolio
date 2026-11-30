@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国語 単語帳 | 森下陽斗 Portfolio</title>
+  <meta name="description" content="中国語の授業で出てきた単語の見直し用リスト。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261201a">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">森下陽斗</a>
+      <ul class="nav-links">
+        <li><a href="solved.html">← 最近解いた問題</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <p class="eyebrow">Chinese Vocabulary</p>
+        <h1>中国語 単語帳</h1>
+        <p class="lead">授業で出てきた単語の見直し用です。<span class="miss-badge">苦手</span> は小テストなどで間違えた単語です。</p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container blog">
+        <div class="vocab-controls">
+          <div class="seg" role="group" aria-label="表示する単語">
+            <button type="button" class="chip active" data-filter="all">すべて</button>
+            <button type="button" class="chip" data-filter="miss">苦手だけ</button>
+          </div>
+          <div class="seg" role="group" aria-label="隠す項目">
+            <button type="button" class="chip active" data-hide="none">全部見る</button>
+            <button type="button" class="chip" data-hide="meaning">意味を隠す</button>
+            <button type="button" class="chip" data-hide="pinyin">ピンインと意味を隠す</button>
+          </div>
+          <p class="note small-note">隠しているときは、単語をタップすると答えが出ます。</p>
+        </div>
+        <div id="vocab"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="solved.html">最近解いた問題</a>　<a href="index.html">Portfolio トップへ</a></p>
+  </footer>
+
+  <script>
+  // m: 0 = できた, 1 = △（あいまい）, 2 = ✗（間違えた）
+  const SECTIONS = [
+    { title: "第1課 本文の語句（p.20）", words: [
+      ["初次见面", "chūcì jiàn miàn", "", "はじめまして", 0],
+      ["你", "nǐ", "代", "あなた", 0],
+      ["是", "shì", "動", "〜です", 0],
+      ["同学", "tóngxué", "名", "〜さん（君）、クラスメート", 0],
+      ["吗", "ma", "助", "〜か（疑問）", 0],
+      ["我", "wǒ", "代", "私", 0],
+      ["姓", "xìng", "動", "（名字は）〜という", 0],
+      ["叫", "jiào", "動", "（名前は）〜という", 0],
+      ["先生", "xiānsheng", "名", "〜さん（男性に対する敬称）", 1],
+      ["您好", "nín hǎo", "", "（敬意をこめて）こんにちは", 0],
+      ["你好", "nǐ hǎo", "", "こんにちは", 0],
+      ["请多关照", "qǐng duō guānzhào", "", "どうぞよろしくお願いします", 2],
+    ]},
+    { title: "第1課 ポイント＆ドリル語句", words: [
+      ["不", "bù", "副", "否定を表す。〜ではない、〜しない。いいえ", 0],
+      ["日本人", "Rìběnrén", "名", "日本人", 0],
+      ["她", "tā", "代", "彼女", 0],
+      ["留学生", "liúxuéshēng", "名", "留学生", 0],
+      ["他们", "tāmen", "代", "彼ら", 0],
+      ["大学生", "dàxuéshēng", "名", "大学生", 0],
+      ["她们", "tāmen", "代", "彼女たち", 0],
+      ["美国人", "Měiguórén", "名", "アメリカ人", 0],
+      ["他", "tā", "代", "彼", 0],
+      ["医生", "yīshēng", "名", "医者", 2],
+      ["中国人", "Zhōngguórén", "名", "中国人", 0],
+      ["你们", "nǐmen", "代", "あなたたち", 0],
+      ["老师", "lǎoshī", "名", "教師、先生", 0],
+      ["贵姓", "guìxìng", "", "お名前は〜（名字）", 2],
+      ["学生", "xuésheng", "名", "学生", 0],
+    ]},
+    { title: "第2課 本文の語句（p.32）", words: [
+      ["过", "guo", "助", "〜したことがある", 2],
+      ["日本", "Rìběn", "名", "日本", 0],
+      ["的", "de", "助", "の", 2],
+      ["乌冬面", "wūdōngmiàn", "名", "うどん", 2],
+      ["真", "zhēn", "副", "本当に", 2],
+      ["没", "méi", "副", "ない、〜ない", 2],
+      ["也", "yě", "副", "も", 2],
+      ["您", "nín", "代", "（敬意をこめて）二人称", 0],
+      ["喜欢", "xǐhuan", "動", "好きだ", 2],
+      ["寿司", "shòusī", "名", "寿司", 0],
+      ["经常", "jīngcháng", "副", "いつも、しょっちゅう", 2],
+    ]},
+    { title: "第2課 ポイント＆ドリル語句", words: [
+      ["法国", "Fǎguó", "名", "フランス", 0],
+      ["北京烤鸭", "Běijīng kǎoyā", "名", "北京ダック", 2],
+      ["坐", "zuò", "動", "乗る、座る", 2],
+      ["新干线", "Xīngànxiàn", "名", "新幹線", 2],
+      ["水饺儿", "shuǐjiǎor", "名", "水ギョーザ", 2],
+      ["飞机", "fēijī", "名", "飛行機", 2],
+      ["电影", "diànyǐng", "名", "映画", 2],
+      ["日本菜", "rìběncài", "名", "日本料理", 2],
+      ["旅游", "lǚyóu", "動", "旅行する", 2],
+      ["书", "shū", "名", "本", 2],
+    ]},
+  ];
+
+  let filter = "all", hide = "none";
+  const box = document.getElementById("vocab");
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+  function render() {
+    box.innerHTML = "";
+    let total = 0, shown = 0;
+    SECTIONS.forEach((sec) => {
+      const words = sec.words.filter((w) => filter === "all" || w[4] > 0);
+      total += sec.words.length; shown += words.length;
+      if (!words.length) return;
+      const art = el("article", "post vocab-sec");
+      art.appendChild(el("h2", "post-title", sec.title));
+      const list = el("ul", "vocab-list");
+      words.forEach(([hz, py, pos, mean, m]) => {
+        const li = el("li", "vocab-item" + (m === 2 ? " miss" : m === 1 ? " unsure" : ""));
+        li.tabIndex = 0;
+        const head = el("div", "vocab-head");
+        head.appendChild(el("span", "hz", hz));
+        if (m === 2) head.appendChild(el("span", "miss-badge", "苦手"));
+        if (m === 1) head.appendChild(el("span", "miss-badge unsure", "あいまい"));
+        li.appendChild(head);
+        const py_ = el("span", "py", py);
+        const body = el("div", "vocab-body");
+        if (pos) body.appendChild(el("span", "pos", pos));
+        body.appendChild(el("span", "mean", mean));
+        li.append(py_, body);
+        if (hide === "pinyin") { py_.classList.add("hidden-ans"); body.classList.add("hidden-ans"); }
+        if (hide === "meaning") body.classList.add("hidden-ans");
+        const reveal = () => li.querySelectorAll(".hidden-ans").forEach((n) => n.classList.toggle("revealed"));
+        li.addEventListener("click", reveal);
+        li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
+        list.appendChild(li);
+      });
+      art.appendChild(list);
+      box.appendChild(art);
+    });
+    const missCount = SECTIONS.reduce((n, s) => n + s.words.filter((w) => w[4] > 0).length, 0);
+    document.querySelector('[data-filter="miss"]').textContent = `苦手だけ（${missCount}）`;
+    document.querySelector('[data-filter="all"]').textContent = `すべて（${total}）`;
+  }
+
+  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((x) => x.classList.toggle("active", x === b));
+    render();
+  }));
+  document.querySelectorAll("[data-hide]").forEach((b) => b.addEventListener("click", () => {
+    hide = b.dataset.hide;
+    document.querySelectorAll("[data-hide]").forEach((x) => x.classList.toggle("active", x === b));
+    render();
+  }));
+  render();
+  </script>
+
+</body>
+</html>

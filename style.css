@@ -558,3 +558,22 @@ a.rate-cyan,
 .solved .ans { margin-top: 0.75rem; overflow-x: auto; }
 .solved .ans p, .solved .ans ul { margin: 0 0 0.75rem; }
 .solved-link { display: inline-block; margin-top: 1rem; font-weight: 700; }
+
+/* Vocabulary */
+.vocab-controls { display: grid; gap: 0.6rem; margin-bottom: 1.5rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.small-note { font-size: 0.8rem; margin: 0; }
+.vocab-sec .post-title { font-size: 1.1rem; margin-top: 0; }
+.vocab-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; }
+.vocab-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.7rem 0.9rem; background: #fff; cursor: pointer; }
+.vocab-item.miss { border-color: #fca5a5; background: #fff7f7; }
+.vocab-item.unsure { border-color: #fcd34d; background: #fffbeb; }
+.vocab-head { display: flex; align-items: center; gap: 0.5rem; }
+.vocab-item .hz { font-size: 1.35rem; font-weight: 700; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.vocab-item .py { display: block; color: var(--accent); font-size: 0.95rem; margin-top: 0.15rem; }
+.vocab-body { margin-top: 0.2rem; font-size: 0.9rem; }
+.vocab-body .pos { display: inline-block; background: #475569; color: #fff; font-size: 0.7rem; border-radius: 3px; padding: 0 0.3rem; margin-right: 0.35rem; vertical-align: 1px; }
+.miss-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: #b91c1c; background: #fee2e2; border-radius: 999px; padding: 0.05rem 0.5rem; }
+.miss-badge.unsure { color: #92400e; background: #fef3c7; }
+.hidden-ans { visibility: hidden; }
+.hidden-ans.revealed { visibility: visible; }
