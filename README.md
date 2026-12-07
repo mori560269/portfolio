@@ -49,7 +49,7 @@
 
 ## 技術記事（Qiita / Zenn）の追加
 
-`data/writing.json` に記事を追加すると、学習記録ページの「技術記事」と Contact のリンクに自動で表示されます（0 件のあいだは表示されません）。
+`data/writing.json` に記事を追加すると、Contact の Zenn リンクが表示されます（0 件のあいだは表示されません）。
 
 ```json
 [
