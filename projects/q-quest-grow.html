@@ -79,6 +79,32 @@
       </div>
     </section>
 
+    <section class="section">
+      <div class="container">
+        <h2>Phase 2 の発展：解法の比較とテストケース</h2>
+        <p>Phase 2 は一つの手法に絞らず、複数の解き方を同じ評価器で採点して比べました。配布サンプルに加え、自分で生成したテストケース 34 問（生成スクリプトと正解つき）で検証しています。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>項目</th><th>結果（配布サンプル）</th></tr></thead>
+            <tbody>
+              <tr><td>最適な完了時刻（厳密解法で証明）</td><td><strong>130.08 分</strong>（約 0.06 秒）</td></tr>
+              <tr><td>下界</td><td>126.3 分（最適との差は約 3%）</td></tr>
+              <tr><td>対応不能なセンサー</td><td>4 基</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="feature-list">
+          <li><strong>QUBO の適用範囲を広げる</strong>：列の集合分割、時間枠の判定、大規模問題を分割して解く LNS の部分問題を、それぞれ QUBO で解く版を作りました。Amplify AE でも配布サンプルの最適値に到達しています。</li>
+          <li><strong>配送計画（VRP）として解く</strong>：OR-Tools で解き、大規模 5 問で最良値を更新しました。</li>
+          <li><strong>割当て問題として解く</strong>：最小費用流と締切の探索を使います。単体では最良値との差が約 19% ですが、大規模ケースの初期解として役立ちました。</li>
+          <li><strong>ドック間の飛行（機体の乗り換え）</strong>：2 台の機体交換をモデル化し、適切にモデル化した場合は 19 問で改善幅が 0% になりました。3 台以上の連鎖や予備バッテリーが必要な組は未対応です。</li>
+          <li><strong>下界の不具合を修正</strong>：戻りを待たない緩和のせいで下界が正しくなかったため、検証の中で見つけて直しました。</li>
+          <li><strong>再現しやすくする</strong>：任意のケースを解く <code>solve_case.py</code>、大規模比較、Colab ノートブック、結果の図 9 枚も用意しました。</li>
+        </ul>
+        <p>大規模問題での QUBO の結果は CPU の焼きなましによるもので、Amplify AE での大規模試験は未実施です。コードは <a href="https://github.com/mori560269/Q-Questgrow-/pull/1" target="_blank" rel="noopener">GitHub の Pull Request</a> にまとめています。</p>
+      </div>
+    </section>
+
     <section class="section alt">
       <div class="container">
         <h2>応用：毎秒の再最適化とトラブル対応</h2>
