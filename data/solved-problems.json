@@ -1,0 +1,160 @@
+[
+ {
+  "id": "abc231",
+  "title": "パナソニックプログラミングコンテスト2021(AtCoder Beginner Contest 231)",
+  "problems": [
+   {
+    "task": "abc231_c",
+    "name": "Counting 2",
+    "url": "https://atcoder.jp/contests/abc231/tasks/abc231_c"
+   }
+  ]
+ },
+ {
+  "id": "abc340",
+  "title": "鹿島建設プログラミングコンテスト2024（AtCoder Beginner Contest 340）",
+  "problems": [
+   {
+    "task": "abc340_a",
+    "name": "Arithmetic Progression",
+    "url": "https://atcoder.jp/contests/abc340/tasks/abc340_a"
+   },
+   {
+    "task": "abc340_b",
+    "name": "Append",
+    "url": "https://atcoder.jp/contests/abc340/tasks/abc340_b"
+   },
+   {
+    "task": "abc340_c",
+    "name": "Divide and Divide",
+    "url": "https://atcoder.jp/contests/abc340/tasks/abc340_c"
+   }
+  ]
+ },
+ {
+  "id": "abc483",
+  "title": "AtCoder Beginner Contest 483",
+  "problems": [
+   {
+    "task": "abc483_a",
+    "name": "Double-Sided Printing",
+    "url": "https://atcoder.jp/contests/abc483/tasks/abc483_a"
+   }
+  ]
+ },
+ {
+  "id": "abc489",
+  "title": "ユニークビジョンプログラミングコンテスト2026 クリスマス（AtCoder Beginner Contest 489）",
+  "problems": [
+   {
+    "task": "abc489_a",
+    "name": "Advent Calendar",
+    "url": "https://atcoder.jp/contests/abc489/tasks/abc489_a"
+   },
+   {
+    "task": "abc489_b",
+    "name": "Matchups",
+    "url": "https://atcoder.jp/contests/abc489/tasks/abc489_b"
+   }
+  ]
+ },
+ {
+  "id": "joi2026yo1a",
+  "title": "JOI 2025/2026 一次予選 (第1回) 過去問",
+  "problems": [
+   {
+    "task": "joi2026_yo1a_a",
+    "name": "面積 (Area)",
+    "url": "https://atcoder.jp/contests/joi2026yo1a/tasks/joi2026_yo1a_a"
+   },
+   {
+    "task": "joi2026_yo1a_b",
+    "name": "ノートパソコン (Laptop)",
+    "url": "https://atcoder.jp/contests/joi2026yo1a/tasks/joi2026_yo1a_b"
+   },
+   {
+    "task": "joi2026_yo1a_c",
+    "name": "シャッフル 2 (Shuffle 2)",
+    "url": "https://atcoder.jp/contests/joi2026yo1a/tasks/joi2026_yo1a_c"
+   },
+   {
+    "task": "joi2026_yo1a_d",
+    "name": "oxゲーム (Xs and Os)",
+    "url": "https://atcoder.jp/contests/joi2026yo1a/tasks/joi2026_yo1a_d"
+   }
+  ]
+ },
+ {
+  "id": "joi2026yo2",
+  "title": "JOI 2025/2026 二次予選  過去問",
+  "problems": [
+   {
+    "task": "joi2026_yo2_a",
+    "name": "クラス分け (Class Division)",
+    "url": "https://atcoder.jp/contests/joi2026yo2/tasks/joi2026_yo2_a"
+   }
+  ]
+ },
+ {
+  "id": "tessoku-book",
+  "title": "競技プログラミングの鉄則　演習問題集",
+  "problems": [
+   {
+    "task": "tessoku_book_a",
+    "name": "The First Problem",
+    "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_a"
+   },
+   {
+    "task": "tessoku_book_b",
+    "name": "Linear Search",
+    "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_b"
+   },
+   {
+    "task": "tessoku_book_bi",
+    "name": "Adjacent Vertices",
+    "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bi"
+   },
+   {
+    "task": "tessoku_book_c",
+    "name": "Two Cards",
+    "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_c"
+   },
+   {
+    "task": "tessoku_book_h",
+    "name": "Two Dimensional Sum",
+    "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_h"
+   }
+  ]
+ },
+ {
+  "id": "typical90",
+  "title": "競プロ典型 90 問",
+  "problems": [
+   {
+    "task": "typical90_a",
+    "name": "Yokan Party（★4）",
+    "url": "https://atcoder.jp/contests/typical90/tasks/typical90_a"
+   },
+   {
+    "task": "typical90_b",
+    "name": "Encyclopedia of Parentheses（★3）",
+    "url": "https://atcoder.jp/contests/typical90/tasks/typical90_b"
+   },
+   {
+    "task": "typical90_d",
+    "name": "Cross Sum（★2）",
+    "url": "https://atcoder.jp/contests/typical90/tasks/typical90_d"
+   },
+   {
+    "task": "typical90_e",
+    "name": "Restricted Digits（★7）",
+    "url": "https://atcoder.jp/contests/typical90/tasks/typical90_e"
+   },
+   {
+    "task": "typical90_g",
+    "name": "CP Classes（★3）",
+    "url": "https://atcoder.jp/contests/typical90/tasks/typical90_g"
+   }
+  ]
+ }
+]

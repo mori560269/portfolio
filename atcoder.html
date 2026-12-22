@@ -88,6 +88,13 @@
         <p class="note">2026年11月18日時点。ヒューリスティック部門のレートは参加回数が少ないため暫定値です。</p>
       </div>
     </section>
+    <section class="section alt">
+      <div class="container">
+        <h2>解いた問題</h2>
+        <p id="solved-summary" class="note"></p>
+        <div id="solved-list"><p class="note">読み込み中…</p></div>
+      </div>
+    </section>
     <section class="section">
       <div class="container">
         <h2>解答コード</h2>
@@ -184,6 +191,47 @@
         });
       } catch (e) {
         list.innerHTML = `<p class="note">一覧を読み込めませんでした。<a href="https://github.com/${owner}/${repo}/tree/${branch}/atcoder" target="_blank" rel="noopener">GitHub で直接見る</a></p>`;
+      }
+    })();
+  </script>
+
+  <script>
+    (async () => {
+      const box = document.getElementById("solved-list");
+      const sum = document.getElementById("solved-summary");
+      try {
+        const res = await fetch("data/solved-problems.json");
+        if (!res.ok) throw new Error(res.status);
+        const groups = await res.json();
+        const total = groups.reduce((n, g) => n + g.problems.length, 0);
+        sum.textContent = `${groups.length} コンテスト・問題集 ・ ${total} 問`;
+        box.innerHTML = "";
+        box.className = "grid";
+        groups.forEach((g) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const h = document.createElement("h3");
+          const a = document.createElement("a");
+          a.href = `https://atcoder.jp/contests/${encodeURIComponent(g.id)}`;
+          a.target = "_blank"; a.rel = "noopener";
+          a.textContent = g.title;
+          h.appendChild(a);
+          card.appendChild(h);
+          const ul = document.createElement("ul");
+          ul.className = "problem-list";
+          g.problems.forEach((p) => {
+            const li = document.createElement("li");
+            const l = document.createElement("a");
+            l.href = p.url; l.target = "_blank"; l.rel = "noopener";
+            l.textContent = p.name;
+            li.appendChild(l);
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+          box.appendChild(card);
+        });
+      } catch (e) {
+        box.innerHTML = '<p class="note">一覧を読み込めませんでした。</p>';
       }
     })();
   </script>
